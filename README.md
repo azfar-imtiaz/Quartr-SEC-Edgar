@@ -51,6 +51,8 @@ Example response:
 
 ## What could be improved
 There are several improvements that I would have liked to add had there been more time:
+- Standardize company names in tickers dict. Apply same standardization to company names in input request
+  - This way, the company names in the input request will not have to exactly match the company names [here](https://www.sec.gov/files/company_tickers.json)
 - Ability to fetch multiple 10-K reports per company
   - From lines 108-111 in `sec_client.py`, currently the code breaks out of the loop when the first 10-K form is found
   - This is because this is the index of the _latest_ 10-K report
@@ -58,7 +60,6 @@ There are several improvements that I would have liked to add had there been mor
   - I would have capped this to a maximum of last 5 years
   - Not sure if this was a requirement in the test
 - Provide a `docker-compose.yml` file for easier setup
-- Add more structured logging
 - Add better exception handling
 - Add a more extensive way to filter out duplicate company names in the input to the POST endpoint
   - This could include lowercase-ing the companies, stripping out special characters, fuzzy matching etc.
